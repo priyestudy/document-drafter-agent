@@ -1,9 +1,8 @@
 from app.agents.document_agent import ModelAgent
 from app.graph import create_graph
 
-model_agent = ModelAgent()
-
 def main():
+    model_agent = ModelAgent()
     graph = create_graph(model_agent)
     initial_state = {
         "message": [],
