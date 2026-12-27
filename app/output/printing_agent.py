@@ -24,14 +24,14 @@ import subprocess
 def launch_graph(app):
     # Generate PNG bytes
     png_bytes = app.get_graph().draw_mermaid_png()
-    # Save PNG to Desktop
-    image_path = Path.home() / "Desktop" / "langgraph_workflow.png"
 
+    # Create output directory
+    output_dir = Path("output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Save graph image
+    image_path = output_dir / "langgraph_workflow.png"
     image_path.write_bytes(png_bytes)
 
-    # Open image in macOS Preview
-    subprocess.run(["open", str(image_path)])
-
     print(f"Graph generated: {image_path}")
-
         
