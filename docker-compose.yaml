@@ -1,0 +1,16 @@
+
+services:
+  document-drafter:
+    build: .
+    container_name: document-drafter
+
+    stdin_open: true
+    tty: true
+
+    environment:
+      LLM_BASE_URL: http://host.docker.internal:1234/v1
+      LLM_API_KEY: lm-studio
+      LLM_MODEL: prism-ml/bonsai-27b
+
+    volumes:
+      - ./output:/app/output
