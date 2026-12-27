@@ -6,6 +6,10 @@ from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 from app.state import AgentState
 from app.output.printing_agent import print_message 
 from app.tools.document_tools import ai_tools, save
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 SYSTEM_PROMPT = """
 You are a helpful Document Drafter AI Agent.
@@ -18,14 +22,12 @@ Rules:
 5. Always show the complete updated document after modifications.
 6. Never overwrite existing content with feedback unless instructed.
 """
-
 class ModelAgent:
     def __init__(self):
-        self.model = ChatOpenAI(base_url="http://127.0.0.1:1234/v1", 
-                                      api_key="lm-studio", 
-                                      model="prism-ml/bonsai-27b"
-                                    ).bind_tools(tools=ai_tools)
-
+        self.model = ChatOpenAI(
+            base_url=os.getenv("LLM_BASE_URL"),
+            api_key=os.getenv("LLM_API_KEY"),
+            model=os.getenv("LLM_MODEL")).bind_tools(tools=ai_tools)
     def draft_document(self, state: AgentState) -> AgentState:
         system_prompt = SystemMessage(content=SYSTEM_PROMPT) 
         message = state["message"]
